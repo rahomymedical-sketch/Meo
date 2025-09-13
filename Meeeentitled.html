@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق المهام الدراسية الطبية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B4513; /* بني غامق */
+            --secondary-color: #D2B48C; /* تان */
+            --accent-color: #A0522D; /* بني محمر */
+            --light-color: #F5F5DC; /* بيج فاتح */
+            --dark-color: #654321; /* بني داكن */
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f5f0;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .subjects-panel {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .subjects-list {
+            list-style: none;
+        }
+
+        .subject-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .subject-item:hover {
+            transform: translateX(-5px);
+        }
+
+        .subject-item i {
+            margin-left: 10px;
+        }
+
+        .tasks-panel {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .tasks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .tasks-header h2 {
+            color: var(--primary-color);
+        }
+
+        .add-task-btn {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .add-task-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .task-form {
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .tasks-list {
+            list-style: none;
+        }
+
+        .task-item {
+            background-color: var(--light-color);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-right: 5px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .task-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .task-info h3 {
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .task-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .task-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .task-actions button:hover {
+            color: var(--accent-color);
+        }
+
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .priority-high {
+            border-right-color: #dc3545;
+        }
+
+        .priority-medium {
+            border-right-color: #ffc107;
+        }
+
+        .priority-low {
+            border-right-color: #28a745;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--dark-color);
+            font-size: 0.9rem;
+        }
+
+        /* ألوان المواد */
+        .anatomy { background-color: #f8d7da; border-right: 5px solid #dc3545; }
+        .physiology { background-color: #d1ecf1; border-right: 5px solid #17a2b8; }
+        .tissues { background-color: #d4edda; border-right: 5px solid #28a745; }
+        .embryology { background-color: #e2e3e5; border-right: 5px solid #6c757d; }
+        .chemistry { background-color: #cce5ff; border-right: 5px solid #007bff; }
+        .first-chemistry { background-color: #fff3cd; border-right: 5px solid #ffc107; }
+        .first-anatomy { background-color: #d6d8db; border-right: 5px solid #343a40; }
+        .crimes { background-color: #f8d7da; border-right: 5px solid #dc3545; }
+        .ethics { background-color: #cce5ff; border-right: 5px solid #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>تطبيق المهام الدراسية الطبية</h1>
+            <p class="subtitle">نظم مهامك الدراسية بكل سهولة وفعالية</p>
+        </header>
+
+        <div class="main-content">
+            <div class="subjects-panel">
+                <h2>المواد الدراسية</h2>
+                <ul class="subjects-list">
+                    <li class="subject-item anatomy" onclick="showTasks('anatomy')">
+                        <i class="fas fa-lungs"></i> التشريح
+                    </li>
+                    <li class="subject-item physiology" onclick="showTasks('physiology')">
+                        <i class="fas fa-heartbeat"></i> الفسلجة
+                    </li>
+                    <li class="subject-item tissues" onclick="showTasks('tissues')">
+                        <i class="fas fa-microscope"></i> الأنسجة
+                    </li>
+                    <li class="subject-item embryology" onclick="showTasks('embryology')">
+                        <i class="fas fa-baby"></i> الأجنة
+                    </li>
+                    <li class="subject-item chemistry" onclick="showTasks('chemistry')">
+                        <i class="fas fa-flask"></i> الكيمياء
+                    </li>
+                    <li class="subject-item first-chemistry" onclick="showTasks('first-chemistry')">
+                        <i class="fas fa-vial"></i> الكيمياء الأولى
+                    </li>
+                    <li class="subject-item first-anatomy" onclick="showTasks('first-anatomy')">
+                        <i class="fas fa-bone"></i> التشريح الأولى
+                    </li>
+                    <li class="subject-item crimes" onclick="showTasks('crimes')">
+                        <i class="fas fa-gavel"></i> الجرائم
+                    </li>
+                    <li class="subject-item ethics" onclick="showTasks('ethics')">
+                        <i class="fas fa-hand-holding-heart"></i> الأخلاقيات الطبية
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tasks-panel">
+                <div class="tasks-header">
+                    <h2 id="current-subject">المهام الدراسية</h2>
+                    <button class="add-task-btn" onclick="toggleTaskForm()">
+                        <i class="fas fa-plus"></i> إضافة مهمة جديدة
+                    </button>
+                </div>
+
+                <div class="task-form" id="taskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">عنوان المهمة</label>
+                        <input type="text" id="taskTitle" placeholder="أدخل عنوان المهمة">
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">وصف المهمة</label>
+                        <textarea id="taskDescription" rows="3" placeholder="أدخل وصف المهمة"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDueDate">موعد التسليم</label>
+                        <input type="date" id="taskDueDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriority">الأولوية</label>
+                        <select id="taskPriority">
+                            <option value="high">عالي</option>
+                            <option value="medium">متوسط</option>
+                            <option value="low">منخفض</option>
+                        </select>
+                    </div>
+                    <div class="form-buttons">
+                        <button class="add-task-btn" onclick="addTask()">حفظ</button>
+                        <button class="add-task-btn" style="background: #6c757d;" onclick="toggleTaskForm()">إلغاء</button>
+                    </div>
+                </div>
+
+                <ul class="tasks-list" id="tasksList">
+                    <!-- المهام سيتم إضافتها هنا ديناميكيًا -->
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 تطبيق المهام الدراسية الطبية - صمم خصيصًا لطلاب الطب</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات التطبيق
+        let currentSubject = '';
+        let tasks = JSON.parse(localStorage.getItem('medicalTasks')) || {};
+
+        // تهيئة البيانات إذا كانت فارغة
+        const subjects = ['anatomy', 'physiology', 'tissues', 'embryology', 'chemistry', 
+                         'first-chemistry', 'first-anatomy', 'crimes', 'ethics'];
+        
+        subjects.forEach(subject => {
+            if (!tasks[subject]) {
+                tasks[subject] = [];
+            }
+        });
+
+        // عرض المهام لمادة محددة
+        function showTasks(subject) {
+            currentSubject = subject;
+            const subjectNames = {
+                'anatomy': 'التشريح',
+                'physiology': 'الفسلجة',
+                'tissues': 'الأنسجة',
+                'embryology': 'الأجنة',
+                'chemistry': 'الكيمياء',
+                'first-chemistry': 'الكيمياء الأولى',
+                'first-anatomy': 'التشريح الأولى',
+                'crimes': 'الجرائم',
+                'ethics': 'الأخلاقيات الطبية'
+            };
+            
+            document.getElementById('current-subject').textContent = `مادة ${subjectNames[subject]} - المهام`;
+            renderTasks();
+        }
+
+        // عرض المهام في القائمة
+        function renderTasks() {
+            const tasksList = document.getElementById('tasksList');
+            tasksList.innerHTML = '';
+            
+            if (tasks[currentSubject].length === 0) {
+                tasksList.innerHTML = '<li class="task-item">لا توجد مهام لهذه المادة بعد.</li>';
+                return;
+            }
+            
+            tasks[currentSubject].forEach((task, index) => {
+                const taskItem = document.createElement('li');
+                taskItem.className = `task-item priority-${task.priority} ${task.completed ? 'completed' : ''}`;
+                
+                taskItem.innerHTML = `
+                    <div class="task-info">
+                        <h3>${task.title}</h3>
+                        <p>${task.description}</p>
+                        <p><small>موعد التسليم: ${task.dueDate}</small></p>
+                    </div>
+                    <div class="task-actions">
+                        <button onclick="toggleComplete(${index})"><i class="fas ${task.completed ? 'fa-undo' : 'fa-check'}"></i></button>
+                        <button onclick="deleteTask(${index})"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                
+                tasksList.appendChild(taskItem);
+            });
+        }
+
+        // إظهار/إخفاء نموذج إضافة مهمة
+        function toggleTaskForm() {
+            const form = document.getElementById('taskForm');
+            form.style.display = form.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // إضافة مهمة جديدة
+        function addTask() {
+            const title = document.getElementById('taskTitle').value;
+            const description = document.getElementById('taskDescription').value;
+            const dueDate = document.getElementById('taskDueDate').value;
+            const priority = document.getElementById('taskPriority').value;
+            
+            if (!title) {
+                alert('يرجى إدخال عنوان للمهمة');
+                return;
+            }
+            
+            const newTask = {
+                title,
+                description,
+                dueDate,
+                priority,
+                completed: false
+            };
+            
+            tasks[currentSubject].push(newTask);
+            saveTasks();
+            renderTasks();
+            toggleTaskForm();
+            
+            // مسح الحقول
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskDescription').value = '';
+            document.getElementById('taskDueDate').value = '';
+            document.getElementById('taskPriority').value = 'high';
+        }
+
+        // تغيير حالة إنجاز المهمة
+        function toggleComplete(index) {
+            tasks[currentSubject][index].completed = !tasks[currentSubject][index].completed;
+            saveTasks();
+            renderTasks();
+        }
+
+        // حذف مهمة
+        function deleteTask(index) {
+            if (confirm('هل أنت متأكد من حذف هذه المهمة؟')) {
+                tasks[currentSubject].splice(index, 1);
+                saveTasks();
+                renderTasks();
+            }
+        }
+
+        // حفظ المهام في localStorage
+        function saveTasks() {
+            localStorage.setItem('medicalTasks', JSON.stringify(tasks));
+        }
+
+        // تهيئة أولية عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // عرض المهام للتشريح افتراضيًا
+            showTasks('anatomy');
+        });
+    </script>
+</body>
+</html>
